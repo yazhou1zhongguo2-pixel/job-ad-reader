@@ -1,0 +1,769 @@
+/* Tool pages extend the workbench cover without turning the controls into artwork. */
+.jade-shell {
+	--jade-body:
+		"Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC",
+		sans-serif;
+	font-family: var(--jade-body);
+}
+.dark .jade-shell {
+	--hero0: #112c2b;
+	--hero1: #123f38;
+	--hero2: #246452;
+	--illustration: #56ac93;
+	--sheet: #21493f;
+	--heroborder: #38685b;
+}
+.dark .jade-hero,
+.dark .jade-mast {
+	background:
+		radial-gradient(ellipse 38% 118% at 86% 36%, #37886d50, transparent),
+		linear-gradient(112deg, var(--hero0) 7%, var(--hero1) 58%, var(--hero2) 124%);
+	box-shadow:
+		inset 0 1px #b1ffe913,
+		0 12px 34px -26px #000;
+}
+.dark .jade-tool {
+	background: linear-gradient(115deg, #18352f, var(--surface));
+}
+.dark .jade-tool:hover {
+	border-color: #83d0b3;
+}
+.jade-shell .lb-page {
+	--text-sm: 0.9625rem;
+	--text-xs: 0.857rem;
+}
+.jade-shell .lb-page :where(input, textarea, select):not([type="checkbox"], [type="radio"]) {
+	font-size: 1rem;
+}
+.jade-shell .lb-page :where(h2, h3, h4) {
+	font-family: var(--jade-body);
+	font-weight: 680;
+}
+.jade-shell .lb-page :where(p, label, li) {
+	overflow-wrap: anywhere;
+}
+.jade-mast {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: 22px;
+	border: 1px solid var(--heroborder);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(260px, 30%, 365px);
+	gap: 14px;
+	align-items: center;
+	min-height: 162px;
+	padding: 22px clamp(25px, 3vw, 46px);
+	background:
+		radial-gradient(ellipse farthest-corner at 84% 16%, #edfff414, transparent 43%),
+		linear-gradient(108deg, var(--hero0) 1%, var(--hero1) 48%, var(--hero2) 105%);
+	box-shadow: var(--jade-shadow);
+}
+.jade-mast-trails {
+	position: absolute;
+	inset: auto 0 0 auto;
+	width: 67%;
+	height: 100%;
+	pointer-events: none;
+	z-index: -1;
+}
+.jade-mast-copy {
+	min-width: 0;
+}
+.jade-mast-copy h1 {
+	display: flex;
+	gap: 13px;
+	align-items: center;
+	font-weight: 730;
+	letter-spacing: -0.033em;
+	overflow-wrap: anywhere;
+}
+.jade-mast-copy h1 > svg {
+	width: 1.28em;
+	flex-shrink: 0;
+}
+.jade-mast-copy h1 > span {
+	position: relative;
+	isolation: isolate;
+}
+.jade-mast-copy h1 > span::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: auto -0.06em -0.07em auto;
+	width: 1.88em;
+	height: 0.17em;
+	border-radius: 100% 70% 35% 20%;
+	background: var(--jade-swash);
+	opacity: 0.74;
+	transform: rotate(-2deg);
+}
+.jade-mast-copy p {
+	font-size: clamp(16px, 1.15vw, 18px);
+	line-height: 1.75;
+	color: var(--ink-2);
+	max-width: 38em;
+	margin-top: 13px;
+	text-wrap: pretty;
+}
+.jade-scene {
+	width: min(100%, 350px);
+	margin-block: -21px;
+	pointer-events: none;
+	justify-self: center;
+}
+.jade-scene-object {
+	filter: drop-shadow(0 6px 6px rgba(9, 73, 56, 0.14));
+}
+.dark .jade-scene-object {
+	filter: drop-shadow(0 6px 7px rgb(3 21 18 / 24%));
+}
+.jade-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+.jade-controls-actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+	max-width: 100%;
+	margin-inline-start: auto;
+}
+.jade-controls:empty,
+.jade-controls-actions:empty {
+	display: none;
+}
+.jade-controls:has(> .lb-board-overview__lanes) {
+	flex-wrap: nowrap;
+}
+.jade-controls:has(> .lb-board-overview__lanes) > .jade-controls-actions {
+	width: auto;
+	flex-shrink: 0;
+}
+.jade-controls > .lb-board-overview__lanes {
+	order: -1;
+	flex: 1;
+	padding: 0;
+}
+.jade-controls > .lb-board-overview__lanes li {
+	min-width: fit-content;
+	font-size: 0.94rem;
+}
+.lb-page--applications .lb-board-empty p {
+	font-family: var(--jade-body);
+}
+.lb-page--applications .lb-board-empty p:first-child {
+	font-weight: 700;
+}
+.jade-controls > [role="tablist"] {
+	order: -1;
+}
+.lb-page--job-reading .jade-mast {
+	margin-bottom: 20px;
+}
+.lb-page .jade-practice-example {
+	margin-top: 15px;
+	gap: 14px;
+}
+.lb-resume-library-layout:not(:has(.lb-resume-library-preview)) {
+	grid-template-columns: minmax(0, 1fr);
+}
+.jade-resume-start {
+	display: flex;
+	gap: 18px;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--lb-radius);
+	padding: clamp(18px, 2vw, 28px);
+	box-shadow: var(--jade-shadow);
+}
+.jade-resume-start h2 {
+	font-size: 1.25rem;
+}
+.jade-resume-start p {
+	color: var(--ink-2);
+	margin-top: 4px;
+}
+.jade-resume-start .jade-actions {
+	flex-wrap: wrap;
+}
+.jade-practice-empty {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-block: 18px;
+	padding: 22px 26px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--surface);
+	box-shadow: var(--jade-shadow);
+}
+.jade-practice-empty h2 {
+	font-size: 1.15rem;
+}
+.jade-practice-empty p {
+	margin-top: 4px;
+}
+.jade-practice-empty .jade-action {
+	flex-shrink: 0;
+}
+.lb-page--interview .lb-interview-method {
+	margin-block: 18px 0;
+	background: color-mix(in srgb, var(--surface) 72%, var(--hero1));
+}
+.lb-interview-method__copy {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 6px 12px;
+}
+.lb-interview-method__copy > :not(ol) {
+	grid-column: 1;
+}
+.lb-interview-method__copy .lb-interview-method__steps {
+	grid-column: 2;
+	grid-row: 1/4;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	flex-wrap: wrap;
+}
+.lb-interview-method__copy .lb-interview-method__steps li {
+	font-size: 0.94rem;
+}
+.lb-interview-method__copy .lb-eyebrow,
+.lb-interview-method__copy > p:not(.lb-eyebrow) {
+	margin: 0;
+}
+.lb-interview-method__copy > p:not(.lb-eyebrow) {
+	font-size: 1rem;
+}
+.lb-page--interview .lb-interview-method__copy h2 {
+	font-size: 1.25rem;
+	font-weight: 680;
+}
+.jade-shell .lb-page--applications,
+.jade-shell .lb-page--resume-library {
+	max-width: 1280px;
+}
+.lb-page--feedback {
+	max-width: 1130px;
+}
+.lb-page--facts .lb-facts-path__step small {
+	font-size: 0.96rem;
+}
+.lb-page--facts .lb-facts-path__step span {
+	font-size: 1.125rem;
+}
+.jade-shell .lb-reading-progress li {
+	font-size: 0.95rem;
+}
+
+/* Keep the workspace spacing local to the Experiences page. The same controls
+   are also used inside other, denser editors. */
+[data-facts-workbench] {
+	--facts-space: clamp(20px, 2vw, 30px);
+	gap: var(--facts-space);
+	grid-template-columns: minmax(0, 1fr);
+}
+[data-facts-workbench] .lb-profile-panel,
+[data-facts-workbench] .lb-fact-composer {
+	padding: var(--facts-space);
+	border-radius: 20px;
+}
+[data-facts-workbench] .lb-profile-panel h2 {
+	font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+	font-weight: 710;
+	line-height: 1.4;
+}
+[data-facts-workbench] .lb-profile-heading:has(> [aria-expanded="true"]) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 6px 12px;
+}
+[data-facts-workbench] .lb-profile-heading:has(> [aria-expanded="true"]) > div {
+	display: contents;
+}
+[data-facts-workbench] .lb-profile-heading:has(> [aria-expanded="true"]) p {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+[data-facts-workbench] .lb-profile-heading > [aria-expanded="true"] {
+	grid-area: 1 / 2;
+}
+[data-facts-workbench] .lb-profile-panel p,
+[data-facts-workbench] .lb-fact-composer p {
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+[data-facts-workbench] .lb-profile-panel h2 + p,
+[data-facts-workbench] .lb-fact-composer label + p {
+	margin-top: 8px;
+	max-width: 48em;
+	font-size: 1rem;
+}
+[data-facts-workbench] .lb-profile-flow {
+	gap: 24px;
+	margin-top: 24px;
+}
+[data-facts-workbench] .lb-profile-flow > .lb-profile-step {
+	padding: 22px;
+	gap: 15px;
+	min-width: 0;
+	box-shadow: none;
+}
+[data-facts-workbench] .lb-profile-flow > .lb-profile-step--selection {
+	border: 1px solid var(--lb-line);
+	background: var(--lb-paper);
+}
+[data-facts-workbench] .lb-profile-step--selection:has(.lb-profile-empty) {
+	align-self: stretch;
+}
+[data-facts-workbench] .lb-profile-empty {
+	font-size: 1rem;
+	text-wrap: pretty;
+}
+[data-facts-workbench] .lb-profile-step--selection > label {
+	padding: 14px 16px;
+	gap: 14px;
+	border-radius: 12px;
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+}
+[data-facts-workbench] .lb-profile-step > h3,
+[data-facts-workbench] .lb-profile-saved h3,
+[data-facts-workbench] .lb-fact-composer label {
+	font-size: 1.1875rem;
+	font-weight: 680;
+	line-height: 1.5;
+}
+[data-facts-workbench] .lb-profile-saved {
+	padding-top: 22px;
+	gap: 12px;
+}
+[data-facts-workbench]
+	:where(
+		.lb-profile-heading,
+		.lb-profile-step--preview,
+		.lb-profile-saved > div:first-child,
+		.lb-fact-composer,
+		.lb-facts-tools
+	)
+	button:not(:where([role="combobox"], [aria-haspopup])) {
+	min-height: 40px;
+	height: auto;
+	padding: 8px 14px;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	white-space: normal;
+}
+.lb-facts-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+.lb-facts-tools > div {
+	gap: 10px;
+}
+.lb-facts-tools > div label {
+	height: 42px;
+}
+.lb-facts-tools > section {
+	width: 100%;
+	min-width: 0;
+}
+.lb-facts-tools > section:has(> button:only-child) {
+	width: auto;
+	border: 0;
+	padding: 0;
+}
+.lb-fact-composer {
+	gap: 18px;
+	border-style: solid;
+}
+.lb-fact-composer textarea {
+	font-size: 1rem;
+	line-height: 1.7;
+	padding: 14px 16px;
+}
+@media (width < 760px) {
+	[data-facts-workbench] {
+		--facts-space: 18px;
+	}
+	[data-facts-workbench] .lb-profile-flow {
+		margin-top: 18px;
+		gap: 16px;
+	}
+	[data-facts-workbench] .lb-profile-flow > .lb-profile-step {
+		padding: 16px;
+		gap: 12px;
+	}
+	[data-facts-workbench] .lb-profile-step > h3,
+	[data-facts-workbench] .lb-profile-saved h3,
+	[data-facts-workbench] .lb-fact-composer label {
+		font-size: 1.0625rem;
+		text-wrap: balance;
+	}
+	.lb-facts-tools > section:has(> button:only-child) {
+		width: 100%;
+	}
+	.lb-facts-tools > div {
+		width: 100%;
+		gap: 10px 6px;
+	}
+	.lb-facts-tools > div > label {
+		width: 100%;
+	}
+	[data-facts-workbench] .lb-facts-tools > div > button[aria-pressed] {
+		flex: 1 0 auto;
+		padding-inline: 4px;
+		font-size: 0.875rem;
+	}
+}
+
+@media (width < 1040px) {
+	.lb-interview-method__copy {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.lb-interview-method__copy .lb-interview-method__steps {
+		grid-area: auto;
+		margin-top: 6px;
+	}
+	.jade-mast {
+		grid-template-columns: minmax(0, 1fr) 225px;
+	}
+}
+@media (width < 760px) {
+	.jade-mast {
+		min-height: 0;
+		grid-template-columns: minmax(0, 1fr) 124px;
+		padding: 21px;
+		gap: 9px;
+		border-radius: 17px;
+	}
+	.jade-scene {
+		width: 140px;
+	}
+	.jade-mast-copy h1 {
+		gap: 9px;
+	}
+	.jade-mast-copy p {
+		font-size: 1rem;
+		line-height: 1.65;
+	}
+	.jade-practice-empty {
+		padding: 18px;
+	}
+	.jade-controls-actions {
+		margin-inline-start: 0;
+		width: 100%;
+	}
+	.jade-controls-actions > :first-child:not(button) {
+		width: 100%;
+	}
+}
+@media (width <= 760px) {
+	.jade-shell .lb-page--job-reading .jade-input-back {
+		display: none;
+	}
+	.jade-shell .lb-page--job-reading .jade-form-links {
+		justify-content: flex-end;
+	}
+}
+@media (width <= 640px) {
+	.jade-controls > .lb-board-overview__lanes {
+		display: grid;
+		gap: 4px;
+		grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+		overflow: visible;
+	}
+	.jade-controls > .lb-board-overview__lanes li {
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+		gap: 2px;
+		text-align: center;
+		align-content: center;
+		padding: 7px 2px;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+	}
+	.jade-controls .lb-board-overview__dot {
+		display: none;
+	}
+	.jade-controls .lb-board-overview__lanes strong {
+		font-size: 1rem;
+	}
+	.lb-page--facts .lb-facts-path {
+		display: flex;
+		justify-content: space-between;
+		gap: 3px;
+		padding: 10px 6px;
+	}
+	.lb-facts-path .lb-facts-path__arrow {
+		transform: none;
+	}
+	.lb-facts-path .lb-facts-path__step {
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 5px 1px;
+		align-self: stretch;
+		background: none;
+		border: 0;
+		align-content: start;
+	}
+	.lb-page--facts .lb-facts-path__step span {
+		font-size: 0.9375rem;
+	}
+	.lb-page--facts .lb-facts-path__step small {
+		text-wrap: balance;
+		font-size: 0.82rem;
+	}
+	.lb-page--resume-library .lb-resume-route__intro {
+		display: none;
+	}
+	.lb-page--resume-library .lb-resume-route {
+		padding: 12px;
+	}
+}
+@media (width < 580px) {
+	.jade-mast {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 16px 17px 18px;
+	}
+	.jade-mast-copy h1 {
+		min-height: 54px;
+		padding-inline-end: 82px;
+	}
+	.jade-mast-copy h1 > svg {
+		display: none;
+	}
+	.jade-scene {
+		position: absolute;
+		right: 3px;
+		top: 10px;
+		width: 114px;
+		margin: 0;
+	}
+	.jade-mast-copy p {
+		margin-top: 8px;
+	}
+	.jade-mast-trails {
+		height: 90px;
+		top: 0;
+		mask-image: linear-gradient(#000 60%, transparent);
+	}
+	.lb-interview-method__copy .lb-interview-method__steps {
+		gap: 6px;
+	}
+	.lb-interview-method__copy .lb-interview-method__steps li {
+		padding: 7px 9px;
+	}
+}
+@media (width < 365px) {
+	.lb-board-overview {
+		padding-inline: 8px;
+	}
+	.lb-board-overview .lb-board-overview__lanes li {
+		padding-inline: 0;
+		font-size: 0.8125rem;
+	}
+	[data-facts-workbench] .lb-profile-panel h2 {
+		font-size: 1.125rem;
+		text-wrap: balance;
+	}
+	[data-facts-workbench] .lb-profile-heading > button[aria-expanded="true"] {
+		padding-inline: 8px;
+	}
+	.jade-scene {
+		width: 96px;
+		right: -4px;
+		top: 16px;
+	}
+	.jade-mast-copy h1 {
+		padding-inline-end: 66px;
+	}
+}
+
+/* Capture only the outgoing page. Home opens from the click, then the
+   reverse journey folds the old page back into the Home control. */
+@property --jade-aperture {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+@keyframes jade-uncover {
+	from {
+		--jade-aperture: 0px;
+	}
+	to {
+		--jade-aperture: var(--jade-reveal-radius);
+	}
+}
+html:active-view-transition-type(jade-tool):not(:active-view-transition-type(jade-return)):not(:has(.jade-home)),
+html:active-view-transition-type(jade-return):has(.jade-home) {
+	view-transition-name: none;
+}
+html:active-view-transition-type(jade-tool) .jade-header {
+	view-transition-name: none;
+}
+html:active-view-transition-type(jade-tool)::view-transition,
+html:active-view-transition-type(jade-tool)::view-transition-group(root) {
+	pointer-events: none;
+}
+
+/* The light along the cut and the cut itself share one animated radius. */
+html:active-view-transition-type(jade-tool)::view-transition-group(root) {
+	--jade-origin: var(--jade-reveal-x) var(--jade-reveal-y);
+	animation: jade-uncover 980ms cubic-bezier(0.34, 0.07, 0.28, 1) both;
+	background: radial-gradient(
+		circle at var(--jade-origin),
+		transparent calc(var(--jade-aperture) - 30px),
+		#29af8e30 calc(var(--jade-aperture) - 14px),
+		#29af8e69 calc(var(--jade-aperture) - 5px),
+		#fff3bf calc(var(--jade-aperture) - 2px),
+		#f1b435 var(--jade-aperture),
+		transparent calc(var(--jade-aperture) + 1px)
+	);
+}
+html:active-view-transition-type(jade-tool)::view-transition-old(root) {
+	animation: none;
+	mix-blend-mode: normal;
+	mask-image: radial-gradient(
+		circle at var(--jade-origin),
+		transparent var(--jade-aperture),
+		black calc(var(--jade-aperture) + 1px)
+	);
+}
+html:active-view-transition-type(jade-nav)::view-transition-group(root) {
+	animation-duration: 940ms;
+}
+html:active-view-transition-type(jade-return)::view-transition-group(root) {
+	animation-direction: reverse;
+	animation-duration: 580ms;
+	animation-timing-function: cubic-bezier(0.53, 0.06, 0.65, 0.96);
+	background: radial-gradient(
+		circle at var(--jade-origin),
+		transparent calc(var(--jade-aperture) - 1px),
+		#eeb63c var(--jade-aperture),
+		#fff3bf calc(var(--jade-aperture) + 2px),
+		#29af8e50 calc(var(--jade-aperture) + 6px),
+		transparent calc(var(--jade-aperture) + 25px)
+	);
+}
+html:active-view-transition-type(jade-return)::view-transition-old(root) {
+	mask-image: radial-gradient(
+		circle at var(--jade-origin),
+		black calc(var(--jade-aperture) - 1px),
+		transparent var(--jade-aperture)
+	);
+}
+
+/* A single progress value drives both page offsets, both masks and the
+   moving light. Text from neighbouring pages never cross-fades. */
+@property --jade-passage {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+@keyframes jade-turn {
+	from {
+		--jade-passage: 0;
+	}
+	to {
+		--jade-passage: 1;
+	}
+}
+html:active-view-transition-type(jade-slide) {
+	--jade-shift: 26px;
+	--jade-angle: 262deg;
+	--jade-rim: 3.5px;
+	--jade-feather: 24px;
+	--jade-sweep-gold: #ecaa20;
+	--jade-sweep-jade: #22ae92;
+}
+html.dark:active-view-transition-type(jade-slide) {
+	--jade-sweep-gold: #e9ad3d;
+	--jade-sweep-jade: #208974;
+}
+@media (max-width: 760px) {
+	html:active-view-transition-type(jade-slide) {
+		--jade-rim: 2.75px;
+		--jade-feather: 17px;
+	}
+}
+html[dir="rtl"]:active-view-transition-type(jade-slide):not(:active-view-transition-type(jade-back)),
+html:not([dir="rtl"]):active-view-transition-type(jade-back) {
+	--jade-shift: -26px;
+	--jade-angle: 98deg;
+}
+html:active-view-transition-type(jade-slide) .jade-tabs {
+	view-transition-name: jade-tabs;
+}
+html:active-view-transition-type(jade-slide)::view-transition {
+	pointer-events: none;
+	background: var(--bg);
+}
+html:active-view-transition-type(jade-slide)::view-transition-group(*) {
+	animation: none;
+	pointer-events: none;
+}
+html:active-view-transition-type(jade-slide)::view-transition-old(*),
+html:active-view-transition-type(jade-slide)::view-transition-new(*) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+/* Only the incoming navigation is shown, so the selection marker can glide. */
+html:active-view-transition-type(jade-slide)::view-transition-old(*) {
+	opacity: 0;
+}
+html:active-view-transition-type(jade-slide)::view-transition-group(root) {
+	--jade-cut: calc(var(--jade-passage) * 124% - 12%);
+	--jade-leading: calc(var(--jade-cut) - var(--jade-rim));
+	--jade-trailing: calc(var(--jade-cut) + var(--jade-rim));
+	animation: jade-turn 680ms cubic-bezier(0.32, 0.15, 0.38, 0.95) both;
+	background: linear-gradient(
+		var(--jade-angle),
+		transparent calc(var(--jade-leading) - var(--jade-feather) - 8px),
+		color-mix(in srgb, var(--jade-sweep-jade) 39%, transparent) calc(var(--jade-leading) - var(--jade-feather) * 0.54),
+		var(--jade-sweep-jade) calc(var(--jade-leading) - 3px),
+		#b6f3da calc(var(--jade-leading) - 1px),
+		#fff7ce var(--jade-leading),
+		#ffdb7b calc(var(--jade-leading) + 1.5px),
+		var(--jade-sweep-gold) var(--jade-cut),
+		#ffcd55 calc(var(--jade-trailing) - 1.25px),
+		#fff4c2 var(--jade-trailing),
+		#96e6c9 calc(var(--jade-trailing) + 1px),
+		color-mix(in srgb, var(--jade-sweep-jade) 60%, transparent) calc(var(--jade-trailing) + 5px),
+		transparent calc(var(--jade-trailing) + var(--jade-feather) + 5px)
+	);
+}
+html:active-view-transition-type(jade-slide)::view-transition-old(root) {
+	opacity: 1;
+	transform: translateX(calc(-1 * var(--jade-passage) * var(--jade-shift)));
+	mask-image: linear-gradient(
+		var(--jade-angle),
+		transparent calc(var(--jade-trailing) + 2px),
+		black calc(var(--jade-trailing) + var(--jade-feather))
+	);
+}
+html:active-view-transition-type(jade-slide)::view-transition-new(root) {
+	transform: translateX(calc((1 - var(--jade-passage)) * var(--jade-shift)));
+	mask-image: linear-gradient(
+		var(--jade-angle),
+		black calc(var(--jade-leading) - var(--jade-feather)),
+		transparent calc(var(--jade-leading) - 2px)
+	);
+}

@@ -1,0 +1,5 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": { "jsx": "react-jsx" },
+	"include": ["../../packages/ui/src/components/brand-icon.tsx", "../../apps/web/src/features/workbench/jade-art.tsx"]
+}

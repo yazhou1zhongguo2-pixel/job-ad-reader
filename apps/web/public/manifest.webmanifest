@@ -1,0 +1,23 @@
+{
+	"name": "求职工作台",
+	"short_name": "求职工作台",
+	"description": "这份招聘启事我读得懂。梳理岗位要求、能力差距与求职准备方向。",
+	"id": "/?source=pwa",
+	"start_url": "/dashboard",
+	"scope": "/",
+	"lang": "zh-CN",
+	"display": "standalone",
+	"theme_color": "#F8F7F3",
+	"background_color": "#F8F7F3",
+	"icons": [
+		{ "src": "brand/pwa-192x192.png?v=jade1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "brand/pwa-512x512.png?v=jade1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "brand/maskable-icon-512x512.png?v=jade1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	],
+	"shortcuts": [
+		{ "name": "求职工作台", "description": "查看六项求职工具与个人进度", "url": "/dashboard" },
+		{ "name": "招聘启事解读", "description": "梳理岗位要求与能力差距", "url": "/dashboard/job-readings" },
+		{ "name": "我的", "description": "查看和管理个人求职资料", "url": "/dashboard/my" }
+	],
+	"categories": ["productivity", "business", "utilities"]
+}

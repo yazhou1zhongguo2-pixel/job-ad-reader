@@ -1,0 +1,1526 @@
+/* The paper and action colors are shared by the home sample and saved readings. */
+.jade-shell {
+	--hero0: #f0f7f0;
+	--hero1: #e1f2e9;
+	--hero2: #b9dfcf;
+	--heroborder: #caded3;
+	--illustration: #fff;
+	--sheet: #fffffc;
+	--sheetink: #113b33;
+	--sheetnote: #3d5d53;
+	--sheetrule: #daebe1;
+	--sheetaccent: #176756;
+	--jade-highlight: #ffe096;
+	--jade-swash: #e9ae2a;
+	--jade-header-height: 72px;
+	--jade-shadow: 0 4px 14px #143b2e09;
+	min-height: 100svh;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+	line-height: 1.6;
+}
+.dark .jade-shell {
+	--hero0: #152c27;
+	--hero1: #193e35;
+	--hero2: #235b4c;
+	--heroborder: #31594f;
+	--illustration: #63ae90;
+	--sheet: #254a40;
+	--sheetink: #ebfff4;
+	--sheetnote: #c5e2d5;
+	--sheetrule: #466e60;
+	--sheetaccent: #b6f8da;
+	--jade-highlight: #72521a;
+	--jade-swash: #ffce67;
+	--jade-shadow: 0 4px 14px #00000021;
+}
+.jade-shell h1 {
+	font-family: inherit;
+	text-wrap: balance;
+}
+.jade-shell :where(button, a, summary) {
+	touch-action: manipulation;
+	scroll-margin-block: 12px 74px;
+}
+.jade-shell :where(input, textarea, select) {
+	scroll-margin-block: 12px 74px;
+}
+.jade-shell :where(a, button, summary, input, textarea) {
+	-webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+/* A fixed desktop shortcut blocks the last tool on phones and overlaps the reading pane on small screens. */
+@media (max-width: 1199px), (pointer: coarse) {
+	body:has(.jade-shell) #keyboard-shortcuts-trigger {
+		display: none;
+	}
+}
+.jade-shell :where(button, a):not(:disabled) {
+	cursor: pointer;
+}
+.jade-shell :where(button, a, summary):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+.jade-frame {
+	width: min(1216px, 90.4%);
+	margin-inline: auto;
+}
+.jade-header {
+	background: var(--surface);
+	border-bottom: 1px solid var(--line);
+	position: relative;
+	z-index: 4;
+	view-transition-name: app-nav;
+}
+.jade-header-row {
+	min-height: var(--jade-header-height);
+	display: flex;
+	align-items: center;
+	gap: clamp(16px, 3.6vw, 62px);
+}
+.jade-brand,
+.jade-account,
+.jade-history,
+.jade-account-menu,
+.jade-theme,
+.jade-where,
+.jade-tail small,
+.jade-kicker,
+.jade-actions,
+.jade-title-row,
+.jade-quiz-head,
+.jade-quiz-head > span,
+.jade-quiz-actions,
+.jade-problem {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.jade-brand {
+	font-weight: 760;
+	flex-shrink: 0;
+	font-size: 20px;
+	letter-spacing: -0.04em;
+	gap: 11px;
+}
+.jade-brand > svg {
+	width: 36px;
+	height: 36px;
+}
+.jade-navigation {
+	align-self: stretch;
+	display: flex;
+	gap: clamp(8px, 1.7vw, 31px);
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+.jade-navigation a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	padding-inline: 5px;
+	font-weight: 540;
+	font-size: 15px;
+	color: var(--ink-2);
+}
+.jade-navigation a:focus-visible {
+	outline-offset: -3px;
+}
+/* Match the marker on the rendered route. Link updates aria-current
+   earlier, while the screen being captured can still be the home page. */
+.jade-navigation a:hover,
+.jade-navigation [data-current],
+.jade-history:hover,
+.jade-history[aria-current="page"] {
+	color: var(--accent-text);
+}
+.jade-navigation [data-current] {
+	font-weight: 720;
+}
+.jade-nav-marker {
+	position: absolute;
+	inset: auto 4px 0;
+	height: 3px;
+	background: var(--accent);
+	border-radius: 4px 4px 0 0;
+	pointer-events: none;
+}
+.jade-account {
+	margin-inline-start: auto;
+	gap: 10px;
+	flex-shrink: 0;
+	color: var(--ink-2);
+}
+.jade-history {
+	position: relative;
+	font-size: 14px;
+	font-weight: 610;
+	min-height: 42px;
+	padding-inline-end: 18px;
+	white-space: nowrap;
+}
+.jade-history:after {
+	content: "";
+	position: absolute;
+	inset-inline-end: 0;
+	background: var(--line);
+	height: 20px;
+	width: 1px;
+}
+.jade-theme,
+.jade-account-menu {
+	display: grid;
+	width: 42px;
+	height: 42px;
+	place-items: center;
+	border-radius: 50%;
+}
+.jade-theme:hover,
+.jade-account-menu:hover {
+	background: var(--sunken);
+}
+.jade-where,
+.jade-brand-narrow,
+.jade-mini,
+.jade-mini-pen,
+.jade-tabs,
+.jade-short {
+	display: none;
+}
+.jade-home,
+.jade-lesson {
+	padding-block: 30px 44px;
+}
+.jade-actions {
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.jade-action,
+.jade-text-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border-radius: 10px;
+	font-size: 14px;
+	line-height: 1.45;
+	font-weight: 625;
+	min-height: 42px;
+	transition:
+		background-color 160ms,
+		color 160ms,
+		box-shadow 160ms;
+}
+.jade-action {
+	padding: 10px 17px;
+	color: var(--on-accent);
+	background: var(--accent);
+	border: 1px solid transparent;
+}
+.jade-secondary {
+	color: var(--ink);
+	border-color: var(--line);
+	background: var(--surface);
+}
+.jade-text-action {
+	color: var(--accent-text);
+	min-height: 36px;
+}
+.jade-action:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+.jade-action:disabled {
+	opacity: 0.54;
+	cursor: default;
+}
+.jade-secondary:hover:not(:disabled) {
+	background: var(--accent-soft);
+	border-color: var(--accent);
+	color: var(--accent-text);
+}
+.jade-text-action:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.jade-loading {
+	margin-top: 16px;
+	color: var(--ink-2);
+}
+.jade-problem {
+	margin-top: 12px;
+	color: var(--warn-text);
+	font-size: 14px;
+}
+.jade-title-row h2,
+.jade-book h2,
+.jade-card h2,
+.jade-card h3,
+.jade-lesson-heading h1 {
+	font-weight: 710;
+	letter-spacing: -0.018em;
+	line-height: 1.4;
+}
+.jade-tail small {
+	font-size: 13px;
+	color: var(--ink-3);
+}
+@keyframes jade-markin {
+	from {
+		transform: scaleX(0.03);
+		opacity: 0.5;
+	}
+	to {
+		transform: scaleX(1);
+		opacity: 1;
+	}
+}
+@keyframes jade-note-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.jade-hero {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: center;
+	background: linear-gradient(105deg, var(--hero0) 2%, var(--hero1) 49%, var(--hero2) 110%);
+	border-radius: 24px;
+	min-height: 368px;
+	border: 1px solid var(--heroborder);
+	overflow: clip;
+}
+.jade-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 0 36%;
+	z-index: -2;
+	background-image: radial-gradient(circle at 1px 1px, #567c6931 0.85px, transparent 1.25px);
+	background-size: 19px 19px;
+	mask-image: linear-gradient(to right, transparent, #000 43%);
+	pointer-events: none;
+}
+.jade-trails {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	width: 78%;
+	height: 100%;
+	z-index: -1;
+	pointer-events: none;
+	overflow: visible;
+}
+.jade-hero-copy {
+	padding: 36px 0 39px clamp(29px, 3.8vw, 58px);
+	z-index: 1;
+}
+.jade-eyebrow {
+	display: flex;
+	gap: 11px;
+	align-items: center;
+	color: var(--accent-text);
+	font-weight: 650;
+	font-size: 14px;
+	letter-spacing: 0.06em;
+}
+.jade-eyebrow:before {
+	content: "";
+	width: 21px;
+	height: 2px;
+	background: currentColor;
+}
+.jade-hero h1 {
+	font-size: clamp(36px, 3.69vw, 55px);
+	font-weight: 780;
+	letter-spacing: -0.035em;
+	line-height: 1.28;
+	margin: 16px 0 15px;
+}
+.jade-hero h1 span {
+	display: inline-block;
+	max-width: 100%;
+	text-wrap: balance;
+	position: relative;
+	color: var(--accent-text);
+	z-index: 1;
+}
+.jade-hero h1 span > svg {
+	position: absolute;
+	bottom: 0.008em;
+	left: -0.05em;
+	width: 104%;
+	height: 0.24em;
+	overflow: visible;
+	z-index: -1;
+	color: var(--jade-swash);
+	transform: rotate(-1deg);
+}
+.jade-hero h1 span > svg > g {
+	transform-box: fill-box;
+	transform-origin: left center;
+	animation: jade-markin 0.32s var(--ease-enter) 0.1s both;
+}
+.jade-hero-copy p {
+	max-width: 385px;
+	color: var(--ink-2);
+	font-size: 16px;
+	line-height: 1.78;
+	text-wrap: pretty;
+}
+.jade-hero .jade-actions {
+	gap: 14px;
+	margin-top: 26px;
+}
+.jade-hero .jade-action {
+	font-size: 15px;
+	font-weight: 650;
+	min-height: 47px;
+	padding: 12px 21px;
+}
+.jade-hero .jade-action:not(.jade-secondary) {
+	box-shadow: 0 5px 17px #084e3e1c;
+	gap: 14px;
+}
+.jade-hero .jade-secondary {
+	background: color-mix(in srgb, var(--lb-paper) 64%, transparent);
+	border-color: color-mix(in srgb, var(--accent-text) 18%, transparent);
+	color: var(--accent-text);
+}
+.jade-hero .jade-secondary:hover {
+	background: var(--lb-paper);
+	border-color: var(--accent-text);
+}
+.jade-art {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-height: 364px;
+	pointer-events: none;
+	z-index: 2;
+}
+.jade-desk {
+	position: absolute;
+	top: 50%;
+	left: 48.3%;
+	width: clamp(400px, 41vw, 560px);
+	height: 344px;
+	transform: translate(-50%, -49%);
+	isolation: isolate;
+}
+.jade-folder,
+.jade-book,
+.jade-leaf,
+.jade-note {
+	position: absolute;
+}
+.jade-folder {
+	left: 7%;
+	top: 16%;
+	width: 72%;
+	height: 76%;
+	transform: rotate(-11deg);
+	border-radius: 17px;
+	background: linear-gradient(145deg, #56ad98 3%, #156e5a 39%, #105342 86%);
+	box-shadow:
+		0 17px 25px #143b2e28,
+		inset 0 1px 1px #e6f3ff7d,
+		inset 2px -3px 4px #06544c30;
+}
+.jade-folder:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: -16px;
+	width: 39%;
+	height: 40px;
+	border-radius: 17px 13px 0 0;
+	background: linear-gradient(180deg, #87c8ac, #56ad98 55%, transparent);
+	clip-path: polygon(0 0, 88% 0, 100% 56%, 100% 100%, 0 100%);
+}
+.jade-leaf {
+	left: 10%;
+	top: 11%;
+	width: 73%;
+	height: 80%;
+	background: linear-gradient(120deg, #bce4d4, #effaf3 60%);
+	transform: rotate(-8deg);
+	border: 1px solid #d5ede3;
+	box-shadow: 0 7px 14px #2139781c;
+	border-radius: 12px;
+}
+.dark .jade-leaf {
+	background: #347665;
+	border-color: #4b8d7c;
+}
+.jade-book {
+	left: 13%;
+	top: 9.5%;
+	width: 73%;
+	min-height: 82%;
+	padding: 25px 29px 32px;
+	transform: rotate(-4.3deg);
+	background: linear-gradient(
+		123deg,
+		color-mix(in srgb, var(--sheet) 89%, #b9decf),
+		var(--sheet) 28%,
+		var(--sheet) 87%,
+		color-mix(in srgb, var(--sheet) 81%, #a0c9b9)
+	);
+	border-radius: 12px;
+	border: 1px solid color-mix(in srgb, var(--sheet) 85%, #95baa9);
+	box-shadow:
+		0 17px 25px #1f523520,
+		0 4px 6px #113b3320;
+	color: var(--sheetink);
+	font-size: 14px;
+}
+.jade-book .jade-stamp {
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	color: var(--sheetaccent);
+	font-weight: 650;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.jade-stamp svg {
+	width: 17px;
+	height: 17px;
+}
+.jade-book h2 {
+	font-size: 22px;
+	margin: 9px 0 6px;
+	color: var(--sheetink);
+}
+.jade-book .jade-company {
+	display: flex;
+	align-items: center;
+	font-size: 13px;
+	color: var(--sheetnote);
+	gap: 7px;
+}
+.jade-book .jade-company span {
+	color: var(--sheetnote);
+	opacity: 0.54;
+}
+.jade-book .jade-lines {
+	border-top: 1px solid var(--sheetrule);
+	margin-top: 13px;
+	padding-top: 9px;
+	display: grid;
+	justify-items: start;
+	gap: 0;
+}
+.jade-book .jade-ribbon {
+	width: 25px;
+	height: 55px;
+	position: absolute;
+	top: -4px;
+	right: 31px;
+	background: linear-gradient(90deg, #e9a125, #f7be4e 18%, #ffcf69 68%, #f3b540);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+	border-radius: 3px 3px 0 0;
+}
+.jade-book .jade-ribbon:before {
+	position: absolute;
+	content: "";
+	inset: 4px 3px auto 3px;
+	height: 32px;
+	border: 1px dashed #fce1a7;
+	border-bottom: 0;
+}
+.jade-lines button {
+	pointer-events: auto;
+	color: var(--sheetnote);
+	font-size: 14px;
+	font-weight: 510;
+	min-height: 35px;
+	position: relative;
+	z-index: 1;
+	text-align: left;
+}
+.jade-lines button:after {
+	content: "";
+	position: absolute;
+	inset: auto 0 4px;
+	height: 2px;
+	border-bottom: 1px dashed var(--sheetaccent);
+	opacity: 0.36;
+}
+.jade-lines button[aria-pressed="true"] {
+	color: var(--sheetink);
+	font-weight: 720;
+}
+.jade-lines button[aria-pressed="true"]:before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 23% -5px 15%;
+	background: var(--jade-highlight);
+	clip-path: polygon(1% 7%, 98% 0, 100% 80%, 98% 99%, 1% 93%, 0 83%);
+	transform-origin: left;
+	animation: jade-markin 0.38s var(--ease-enter) both;
+}
+.jade-lines button:hover {
+	color: var(--sheetaccent);
+}
+.jade-lines button[aria-pressed="true"]:after {
+	opacity: 0;
+}
+.jade-desk .jade-pen {
+	position: absolute;
+	top: -3%;
+	right: -1%;
+	width: 30%;
+	height: 64%;
+	pointer-events: none;
+	filter: drop-shadow(5px 10px 5px #24487e30);
+	transform: rotate(7deg);
+}
+.jade-note {
+	right: 1%;
+	bottom: 1%;
+	width: 58%;
+	min-height: 88px;
+	padding: 15px 18px 16px;
+	background: var(--lb-paper);
+	box-shadow:
+		0 13px 33px #144a3620,
+		0 3px 7px #22477509;
+	border: 1px solid color-mix(in srgb, var(--lb-line) 70%, var(--lb-paper));
+	border-radius: 15px;
+	animation: jade-note-in 0.31s var(--ease-enter) both;
+}
+.jade-note b {
+	font-size: 16px;
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	color: var(--accent-text);
+	line-height: 1.35;
+}
+.jade-note b svg {
+	width: 18px;
+	height: 18px;
+}
+.jade-note p {
+	font-size: 13px;
+	line-height: 1.66;
+	margin-top: 6px;
+	color: var(--ink-2);
+}
+.jade-tail {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 14px 0 0;
+	min-height: 37px;
+}
+.jade-cover-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	max-width: 100%;
+	margin-inline-start: auto;
+	gap: 8px;
+	padding: 7px 15px;
+	min-height: 38px;
+	border: 1px solid var(--heroborder);
+	border-radius: 999px;
+	background: linear-gradient(120deg, var(--surface), var(--hero0));
+	color: var(--accent-text);
+	font-size: 14px;
+	font-weight: 650;
+	line-height: 1.5;
+	box-shadow: var(--jade-shadow);
+	transition:
+		border-color 180ms,
+		background-color 180ms;
+}
+.jade-cover-toggle:hover {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+}
+@keyframes jade-sheet-in {
+	from {
+		opacity: 0.42;
+		transform: perspective(900px) translateX(var(--sheet-offset)) rotateY(var(--sheet-turn));
+	}
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+	.jade-cover[data-switched] .jade-hero {
+		--sheet-offset: -26px;
+		--sheet-turn: -7deg;
+	}
+	.jade-cover[data-switched] .jade-continue {
+		--sheet-offset: 26px;
+		--sheet-turn: 7deg;
+	}
+	.jade-cover[data-switched] :is(.jade-art, .jade-later, .jade-hero-copy) {
+		animation: jade-sheet-in 510ms cubic-bezier(0.2, 0.75, 0.22, 1) both;
+	}
+	.jade-cover[data-switched] :is(.jade-art, .jade-later) {
+		animation-delay: 65ms;
+	}
+}
+.jade-switch {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+.jade-switch button {
+	color: var(--ink-3);
+	font-size: 13px;
+	font-weight: 550;
+	min-height: 35px;
+	border-radius: 9px;
+	padding: 5px 11px;
+}
+.jade-switch button[aria-pressed="true"] {
+	color: var(--accent-text);
+	background: var(--accent-soft);
+	font-weight: 680;
+}
+.jade-switch button:hover {
+	color: var(--accent-text);
+	background: var(--sunken);
+}
+.jade-switch > span {
+	color: var(--ink-3);
+	font-size: 13px;
+}
+.jade-title-row {
+	margin: 30px 0 16px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 11px;
+}
+.jade-title-row h2 {
+	font-size: 22px;
+}
+.jade-tools {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+.jade-tool {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 17px;
+	min-width: 0;
+	padding: 22px 21px 22px 23px;
+	border: 1px solid var(--lb-line);
+	background: var(--lb-paper);
+	border-radius: 17px;
+	box-shadow: 0 2px 3px #2d4b7903;
+	isolation: isolate;
+}
+.jade-tool > span:nth-child(2) {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+	flex: 1;
+}
+.jade-tool strong {
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--ink);
+}
+.jade-tool small {
+	font-size: 13.5px;
+	color: var(--ink-3);
+	line-height: 1.6;
+}
+.jade-tool .jade-corner {
+	color: var(--ink-3);
+	opacity: 0.75;
+	width: 17px;
+	height: 17px;
+	align-self: flex-start;
+	margin-top: 5px;
+}
+.jade-tool:hover,
+.jade-tool:focus-visible {
+	border-color: color-mix(in srgb, var(--accent-text) 44%, var(--lb-paper));
+	box-shadow: 0 6px 22px #143b2e12;
+	transform: translateY(-3px);
+}
+.jade-tool:hover .jade-corner {
+	color: var(--accent-text);
+	opacity: 1;
+}
+.jade-tool-icon {
+	position: relative;
+	width: 58px;
+	height: 58px;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	border-radius: 16px;
+	background: var(--lb-paper-soft);
+	isolation: isolate;
+}
+.jade-tool-icon svg {
+	width: 88%;
+	height: 88%;
+	filter: drop-shadow(0 3px 2px #15386116);
+	transition: transform 0.2s var(--ease-enter);
+}
+.jade-tool:hover .jade-tool-icon svg {
+	transform: rotate(-4deg) translateY(-1px);
+}
+.jade-hero-copy {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.jade-tool {
+	transition:
+		transform 180ms ease,
+		border-color 180ms ease,
+		box-shadow 180ms ease;
+}
+.jade-switch {
+	flex-wrap: wrap;
+}
+.jade-art .jade-lines {
+	pointer-events: auto;
+}
+.jade-lines button {
+	padding: 0;
+}
+.jade-note {
+	pointer-events: none;
+}
+.jade-mark,
+.jade-phrase[aria-current] {
+	font-weight: 680;
+	background: var(--jade-highlight);
+	color: var(--ink);
+	box-decoration-break: clone;
+	border-radius: 3px;
+	padding-inline: 2px;
+}
+.jade-continue .jade-hero-copy :is(h1, p),
+.jade-agenda h2 {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.jade-continue .jade-hero-copy h1 {
+	font-size: clamp(28px, 3.1vw, 48px);
+}
+.jade-later {
+	position: relative;
+	margin: 34px max(10%, 38px);
+	isolation: isolate;
+	min-width: 0;
+}
+.jade-later:before {
+	content: "";
+	position: absolute;
+	inset: 1px 8px 0 -6px;
+	z-index: -1;
+	border-radius: 14px;
+	transform: rotate(-3deg);
+	background: linear-gradient(125deg, #096854, #53b598);
+}
+.jade-agenda {
+	position: relative;
+	padding: 20px 26px;
+	border-radius: 13px;
+	background: var(--sheet);
+	overflow-wrap: anywhere;
+	box-shadow: var(--jade-shadow);
+}
+.jade-agenda h2 {
+	margin-block: 11px 8px;
+	font-size: 23px;
+	font-weight: 720;
+	line-height: 1.52;
+	text-decoration: underline;
+	text-decoration-color: var(--jade-highlight);
+	text-decoration-thickness: 5px;
+	text-underline-offset: -0.1em;
+	text-decoration-skip-ink: none;
+}
+.jade-agenda p {
+	color: var(--ink-2);
+	font-size: 14px;
+}
+.jade-agenda a {
+	border-top: 1px solid var(--line);
+	margin-top: 10px;
+	width: 100%;
+	justify-content: start;
+	padding-top: 10px;
+}
+.jade-clip {
+	width: 16px;
+	height: 43px;
+	border: 3px solid var(--jade-swash);
+	border-radius: 13px;
+	position: absolute;
+	right: 30px;
+	top: -10px;
+	transform: rotate(15deg);
+}
+.jade-clip:after {
+	content: "";
+	border: 2px solid var(--jade-swash);
+	border-bottom: none;
+	position: absolute;
+	inset: 3px 2px 4px;
+	border-radius: 12px;
+}
+.jade-saved {
+	background: var(--surface);
+	border-radius: 15px;
+	border: 1px solid var(--line);
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	box-shadow: var(--jade-shadow);
+	padding-block: 10px;
+}
+.jade-saved > a {
+	display: flex;
+	align-items: center;
+	padding: 5px 22px;
+	gap: 14px;
+	min-height: 52px;
+}
+.jade-saved > a:hover strong {
+	color: var(--accent-text);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.jade-saved > a + a {
+	border-inline-start: 1px solid var(--line);
+}
+.jade-saved > a > svg:first-child {
+	width: 39px;
+	flex: none;
+}
+.jade-saved span {
+	min-width: 0;
+	flex: 1;
+}
+.jade-saved :is(strong, small) {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.jade-saved :is(small, svg:last-child) {
+	color: var(--ink-3);
+}
+.jade-saved small {
+	font-size: 13px;
+}
+@media (max-height: 890px) and (min-width: 981px) {
+	.jade-shell {
+		--jade-header-height: 65px;
+	}
+	.jade-home {
+		padding-block: 22px;
+	}
+	.jade-hero,
+	.jade-art {
+		min-height: 326px;
+	}
+	.jade-hero-copy {
+		padding-block: 26px 28px;
+	}
+	.jade-hero h1 {
+		font-size: clamp(39px, 3.45vw, 51px);
+		margin: 12px 0;
+	}
+	.jade-hero-copy p {
+		max-width: 405px;
+		font-size: 15px;
+	}
+	.jade-hero .jade-actions {
+		margin-top: 20px;
+	}
+	.jade-desk {
+		height: 300px;
+		width: clamp(417px, 39vw, 526px);
+	}
+	.jade-book {
+		padding-block: 19px 25px;
+	}
+	.jade-book h2 {
+		margin: 6px 0 4px;
+		font-size: 21px;
+	}
+	.jade-book .jade-lines {
+		margin-top: 10px;
+		padding-top: 7px;
+	}
+	.jade-book .jade-lines button {
+		min-height: 31px;
+	}
+	.jade-note {
+		min-height: 78px;
+		padding: 14px 16px;
+		right: 0;
+		bottom: 2%;
+	}
+	.jade-note p {
+		margin-top: 4px;
+	}
+	.jade-tail {
+		margin-top: 9px;
+	}
+	.jade-home .jade-title-row {
+		margin: 18px 0 13px;
+	}
+	.jade-title-row h2 {
+		font-size: 20px;
+	}
+	.jade-tools {
+		gap: 14px;
+	}
+	.jade-tool {
+		padding-block: 17px;
+	}
+	.jade-tool-icon {
+		width: 53px;
+		height: 53px;
+	}
+}
+@media (max-height: 770px) and (min-width: 981px) {
+	.jade-shell {
+		--jade-header-height: 61px;
+	}
+	.jade-home {
+		padding-block: 17px 22px;
+	}
+	.jade-hero,
+	.jade-art {
+		min-height: 313px;
+	}
+	.jade-hero-copy {
+		padding-block: 23px;
+	}
+	.jade-hero h1 {
+		font-size: clamp(37px, 3.1vw, 45px);
+	}
+	.jade-hero .jade-actions {
+		margin-top: 16px;
+	}
+	.jade-desk {
+		height: 279px;
+	}
+	.jade-note {
+		min-height: 65px;
+		padding: 12px 16px;
+	}
+	.jade-home .jade-title-row {
+		margin: 12px 0 11px;
+	}
+	.jade-tools {
+		gap: 12px;
+	}
+	.jade-tool {
+		padding-block: 14px;
+	}
+	.jade-tail {
+		margin-top: 6px;
+	}
+	.jade-book {
+		padding-top: 15px;
+	}
+	.jade-book .jade-lines button {
+		min-height: 30px;
+	}
+	.jade-book .jade-ribbon {
+		height: 47px;
+	}
+}
+@media (max-width: 1159px) {
+	.jade-header-row {
+		gap: 20px;
+	}
+	.jade-navigation {
+		gap: 1.1vw;
+	}
+	.jade-tool {
+		gap: 12px;
+		padding: 16px;
+	}
+	.jade-tool-icon {
+		width: 46px;
+		height: 46px;
+	}
+	.jade-tool small {
+		font-size: 13px;
+	}
+	.jade-desk {
+		left: 46%;
+	}
+	.jade-book {
+		padding-inline: 19px;
+	}
+	.jade-note {
+		right: -4%;
+		width: 62%;
+		padding-inline: 14px;
+	}
+	.jade-continue {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+@media (max-width: 980px) {
+	.jade-shell {
+		--jade-header-height: 60px;
+	}
+	.jade-navigation a {
+		font-size: 14px;
+	}
+	.jade-navigation {
+		gap: 5px;
+	}
+	.jade-history span {
+		display: none;
+	}
+	.jade-history {
+		padding-inline: 8px 13px;
+	}
+	.jade-header-row {
+		gap: 12px;
+	}
+	.jade-brand {
+		font-size: 17px;
+		gap: 8px;
+	}
+	.jade-account {
+		gap: 4px;
+	}
+	.jade-frame {
+		width: 94%;
+	}
+	.jade-desk {
+		height: 315px;
+		left: 49%;
+		width: 94%;
+	}
+	.jade-book {
+		top: 3%;
+		width: 86%;
+		left: 6%;
+		padding: 15px 18px 28px;
+		min-height: 75%;
+	}
+	.jade-hero,
+	.jade-art {
+		min-height: 351px;
+	}
+	.jade-book h2 {
+		margin: 6px 0 4px;
+	}
+	.jade-note {
+		right: 0;
+		bottom: 2%;
+		width: 84%;
+		min-height: 70px;
+		padding-block: 12px;
+	}
+	.jade-note p {
+		margin-top: 3px;
+	}
+	.jade-hero h1 {
+		font-size: 4.25vw;
+	}
+	.jade-hero-copy p {
+		font-size: 14px;
+	}
+	.jade-desk .jade-pen {
+		right: -4%;
+		top: -5%;
+	}
+	.jade-hero .jade-action {
+		padding-inline: 12px;
+		font-size: 13px;
+	}
+	.jade-book .jade-ribbon {
+		right: 18px;
+	}
+	.jade-tools {
+		gap: 12px;
+	}
+	.jade-tool {
+		padding: 14px;
+		gap: 10px;
+	}
+	.jade-tool strong {
+		font-size: 15px;
+	}
+	.jade-tool .jade-corner {
+		display: none;
+	}
+	.jade-tool small {
+		font-size: 12.5px;
+	}
+	.jade-later {
+		margin-inline: 14px 22px;
+	}
+	.jade-saved > a {
+		padding-inline: 14px;
+		gap: 9px;
+	}
+}
+@media (max-width: 760px) {
+	.jade-shell {
+		--jade-header-height: 57px;
+	}
+	.jade-frame {
+		width: calc(100% - 36px);
+	}
+	.jade-navigation,
+	.jade-history,
+	.jade-brand-wide,
+	.jade-art,
+	.jade-teaser,
+	.jade-tail small {
+		display: none;
+	}
+	.jade-header-row {
+		gap: 9px;
+	}
+	.jade-brand > svg {
+		width: 32px;
+		height: 32px;
+	}
+	.jade-brand-narrow,
+	.jade-where {
+		display: flex;
+		align-items: center;
+		font-size: 14px;
+		font-weight: 610;
+		gap: 6px;
+		color: var(--accent-text);
+	}
+	.jade-where {
+		color: var(--ink-2);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.jade-where span {
+		opacity: 0.55;
+	}
+	.jade-account {
+		gap: 5px;
+	}
+	.jade-tabs {
+		display: grid;
+	}
+	.jade-tab-art {
+		width: 34px;
+		height: 34px;
+	}
+	.jade-tabs a {
+		padding-block: 5px;
+		color: var(--ink-2);
+	}
+	.jade-tab-label {
+		font-size: 0.84375rem;
+		line-height: 1.45;
+		overflow-wrap: anywhere;
+		text-align: center;
+	}
+	.jade-tabs a[data-current] {
+		color: var(--accent-text);
+		font-weight: 700;
+		background: linear-gradient(var(--accent-soft), transparent);
+	}
+	.jade-home,
+	.jade-lesson {
+		padding-block: 17px 28px;
+	}
+	.jade-hero {
+		display: block;
+		border-radius: 19px;
+		min-height: 0;
+	}
+	.jade-hero-copy {
+		padding: 19px 18px 18px;
+	}
+	.jade-hero h1 {
+		font-size: clamp(28px, 7.9vw, 41px);
+		margin: 11px 0 13px;
+		line-height: 1.31;
+	}
+	.jade-hero:before {
+		inset-inline-start: 42%;
+		background-size: 16px 16px;
+	}
+	.jade-eyebrow {
+		font-size: 12px;
+		gap: 8px;
+	}
+	.jade-eyebrow:before {
+		width: 15px;
+	}
+	.jade-trails {
+		width: 113%;
+		height: 80%;
+		bottom: 22%;
+	}
+	.jade-mini {
+		display: grid;
+		gap: 9px;
+		background: color-mix(in srgb, var(--surface) 86%, transparent);
+		border: 1px solid var(--heroborder);
+		border-radius: 12px;
+		padding: 13px 15px;
+		font-size: 14px;
+		font-weight: 630;
+	}
+	.jade-mini p {
+		display: flex;
+		gap: 7px;
+		align-items: flex-start;
+		font-size: 13px;
+		color: var(--ink-2);
+		line-height: 1.7;
+		font-weight: 400;
+	}
+	.jade-mini p svg {
+		flex: none;
+		color: var(--accent-text);
+		margin-top: 2px;
+	}
+	.jade-hero .jade-actions {
+		margin-top: 16px;
+		gap: 9px;
+	}
+	.jade-hero .jade-action {
+		font-size: 14px;
+		min-height: 44px;
+		padding: 11px 14px;
+		gap: 7px;
+	}
+	.jade-switch {
+		gap: 4px;
+	}
+	.jade-tail {
+		margin-top: 8px;
+		gap: 6px;
+		flex-wrap: wrap;
+	}
+	.jade-cover-toggle {
+		font-size: 13px;
+		gap: 5px;
+		padding: 8px 10px;
+		min-height: 42px;
+	}
+	.jade-switch > span {
+		font-size: 12px;
+	}
+	.jade-switch button {
+		min-height: 40px;
+		padding: 6px 9px;
+		font-size: 13px;
+	}
+	.jade-mini-pen {
+		display: block;
+		position: absolute;
+		right: 6px;
+		top: 12px;
+		width: 22%;
+		height: 28%;
+		pointer-events: none;
+		transform: rotate(10deg);
+	}
+	.jade-tools {
+		gap: 11px;
+	}
+	.jade-tool {
+		padding: 15px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 11px;
+		border-radius: 14px;
+	}
+	.jade-tool-icon {
+		width: 43px;
+		height: 43px;
+		border-radius: 12px;
+	}
+	.jade-title-row {
+		margin: 20px 0 12px;
+	}
+	.jade-title-row h2 {
+		font-size: 19px;
+	}
+	.jade-title-row .jade-text-action {
+		font-size: 13px;
+	}
+	.jade-later {
+		margin: 0 24px 24px;
+	}
+	.jade-agenda {
+		padding: 15px 17px;
+	}
+	.jade-agenda h2 {
+		font-size: 18px;
+		margin-block: 6px;
+	}
+	.jade-agenda a {
+		margin-top: 6px;
+		padding-top: 6px;
+	}
+	.jade-continue .jade-hero-copy p {
+		font-size: 14px;
+	}
+	.jade-saved {
+		grid-auto-flow: row;
+		grid-template-columns: minmax(0, 1fr);
+		padding: 2px 13px;
+	}
+	.jade-saved > a {
+		padding: 9px 0;
+	}
+	.jade-saved > a + a {
+		border-inline: 0;
+		border-top: 1px solid var(--line);
+	}
+	.jade-saved strong {
+		font-size: 14px;
+	}
+	.jade-saved small {
+		font-size: 12px;
+	}
+}
+@media (max-width: 580px) {
+	.jade-tools {
+		gap: 10px;
+	}
+	.jade-tool {
+		padding: 14px 4px 12px;
+		gap: 7px;
+		justify-content: center;
+		align-items: center;
+		text-align: center;
+	}
+	.jade-tool-icon {
+		width: 38px;
+		height: 38px;
+	}
+	.jade-long,
+	.jade-tool small {
+		display: none;
+	}
+	.jade-short {
+		display: block;
+	}
+	.jade-tool strong {
+		font-size: 14px;
+	}
+	.jade-home .jade-title-row {
+		margin-block: 12px;
+	}
+}
+@media (max-width: 500px) {
+	.jade-tail:has(.jade-cover-toggle) .jade-switch > span {
+		display: none;
+	}
+	.jade-tail:has(.jade-cover-toggle) .jade-switch button {
+		padding-inline: 6px;
+	}
+	.jade-home .jade-hero:not(.jade-continue) .jade-hero-copy h1 {
+		max-width: 90%;
+	}
+	.jade-tool {
+		min-height: 84px;
+	}
+}
+@media (max-width: 380px) {
+	.jade-cover-toggle {
+		padding-inline: 7px;
+	}
+	.jade-frame {
+		width: calc(100% - 26px);
+	}
+	.jade-hero-copy {
+		padding: 18px 14px;
+	}
+	.jade-hero .jade-action {
+		padding-inline: 10px;
+		font-size: 13px;
+	}
+	.jade-tools {
+		gap: 7px;
+	}
+	.jade-tool {
+		padding: 11px 2px;
+		gap: 5px;
+	}
+	.jade-tool strong {
+		font-size: 13px;
+	}
+	.jade-switch button {
+		padding-inline: 6px;
+		font-size: 12px;
+	}
+	.jade-switch {
+		gap: 2px;
+	}
+	.jade-mini {
+		padding: 10px 11px;
+	}
+	.jade-mini-pen {
+		width: 17%;
+		top: 3px;
+	}
+	.jade-hero h1 {
+		font-size: 7.6vw;
+	}
+}
+@media (max-width: 350px) {
+	.jade-cover-toggle {
+		font-size: 12px;
+		padding-inline: 4px;
+	}
+	.jade-cover-toggle > [data-slot="icon"] {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.jade-shell .jade-home *,
+	.jade-shell .jade-home *::before,
+	.jade-shell .jade-home *::after,
+	.jade-shell .jade-header * {
+		transition: none !important;
+		animation: none !important;
+	}
+	.jade-tool:is(:hover, :focus-visible),
+	.jade-tool:hover .jade-tool-icon svg {
+		transform: none;
+	}
+}
+@media (forced-colors: active) {
+	.jade-switch [aria-pressed="true"],
+	.jade-lines [aria-pressed="true"],
+	.jade-chips [aria-current],
+	.jade-mark {
+		outline: 2px solid Highlight;
+	}
+}
